@@ -1,0 +1,47 @@
+# Local files and development output
+*.log
+*.tmp
+*.temp
+*.swp
+*.bak
+*~
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+__pycache__/
+.venv/
+node_modules/
+
+# Local configuration, credentials and private files
+.env
+.env.*
+!.env.example
+.envrc
+.dev.vars
+.dev.vars.*
+.netrc
+.npmrc
+.aws/
+.ssh/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+secrets/
+private/
+
+# Original screenshots pending publication-safe replacements or clearance
+/assets/salon-cms/cover.png
+/assets/salon-cms/screenshots/1.png
+/assets/salon-cms/screenshots/2.png
+/assets/salon-cms/screenshots/4.jpeg
+/assets/salon-cms/screenshots/5.jpeg
+/assets/pakistan-viral/screenshots/ad-mgt-dash.png
+/assets/pakistan-viral/screenshots/live-info-mgt.png
+/assets/pakistan-viral/screenshots/news-automated-dash.png
+/assets/pakistan-viral/screenshots/news-source-mgt.png
+/assets/pakistan-viral/screenshots/performance.jpeg

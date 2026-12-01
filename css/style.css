@@ -1,0 +1,192 @@
+/* ProMan portfolio customizations */
+:root {
+    --primary: #6244C5;
+    --secondary: #FFC448;
+    --light: #FAFAFB;
+    --dark: #12141D;
+    --border: #DEE2E6;
+    --header-offset: 5rem;
+}
+
+[hidden] { display: none !important; }
+html { scroll-behavior: auto; scroll-padding-top: var(--header-offset); }
+main [id] { scroll-margin-top: .75rem; }
+main:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
+.site-header :focus-visible, .btn:focus-visible { outline: 3px solid var(--dark); outline-offset: 4px; }
+footer a:focus-visible { outline-color: var(--secondary); }
+
+.skip-link {
+    position: fixed;
+    z-index: 1056;
+    top: .75rem;
+    left: .75rem;
+    transform: translateY(-200%);
+    padding: .75rem 1rem;
+    border-radius: 10px;
+    background: var(--dark);
+    color: white;
+}
+.skip-link:focus { transform: none; color: white; }
+
+.my-6 { margin-block: 6rem; }
+.py-6 { padding-block: 6rem; }
+.btn { font-weight: 500; }
+.btn.btn-secondary { color: var(--dark); }
+
+.navbar .navbar-brand {
+    color: var(--primary);
+    font-size: 1.125rem;
+    font-weight: 700;
+    white-space: normal;
+}
+.navbar .brand-desktop { color: var(--dark); padding-block: 1rem; white-space: nowrap; }
+.navbar-light .navbar-nav .nav-link { padding-block: .75rem; color: var(--dark); font-weight: 600; }
+.navbar-light .navbar-nav .nav-link:hover, .navbar-light .navbar-nav .nav-link.active { color: var(--primary); }
+@media (min-width: 992px) {
+    .navbar-expand-lg .navbar-nav .nav-link { padding: 1.25rem .75rem; }
+}
+@media (max-width: 991.98px) {
+    /* The link list remains available when Bootstrap cannot initialize. */
+    .site-header:not([data-collapse-ready]) { position: relative; }
+    .site-header:not([data-collapse-ready]) .navbar-collapse { display: block; padding: 0 !important; }
+    .site-header:not([data-collapse-ready]) .navbar-nav { flex-flow: row wrap; gap: 0 1rem; }
+    .site-header:not([data-collapse-ready]) .nav-link { padding-block: .375rem; }
+    .site-header[data-collapse-ready] .navbar-collapse { max-height: 65vh; overflow-y: auto; }
+}
+
+#home { background: url(../img/bg-header.png) left top / auto no-repeat; }
+.hero-name { font-size: clamp(2rem, 4.7vw, 4rem); overflow-wrap: anywhere; }
+.hero-portrait {
+    width: min(100%, 24rem);
+    height: auto;
+    aspect-ratio: 668 / 863;
+    object-fit: contain;
+    background-color: #f0edf9;
+}
+.availability { color: var(--dark); font-weight: 600; }
+.availability::before {
+    content: "";
+    display: inline-block;
+    width: .65rem;
+    height: .65rem;
+    margin-inline-end: .5rem;
+    border-radius: 50%;
+    background: var(--primary);
+    vertical-align: .06em;
+}
+.experience-lead .years {
+    color: var(--dark);
+    flex-shrink: 0;
+    font-size: clamp(3.25rem, 7vw, 7rem);
+    font-weight: 700;
+    line-height: 1;
+}
+@media (max-width: 374.98px) {
+    .experience-lead { align-items: flex-start !important; flex-direction: column; }
+}
+.experience-tabs .nav-link { color: var(--dark); overflow-wrap: anywhere; }
+.experience-tabs .nav-link.active { color: white; }
+.tag-list li {
+    padding: .25rem .65rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--dark);
+    background-color: var(--light);
+    font-size: .875rem;
+}
+
+.service-item .bg-icon {
+    width: 100px;
+    height: 100px;
+    display: grid;
+    place-items: center;
+    background: url(../img/bg-icon.png) center / cover no-repeat;
+}
+
+.project-filter {
+    padding: .45rem .75rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: white;
+    color: var(--dark);
+    font-weight: 600;
+}
+.project-filter:hover { border-color: var(--primary); color: var(--primary); }
+.project-filter[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: white; }
+.project-card { border: 1px solid var(--border); }
+.portfolio-img { position: relative; background-color: #f0edf9; }
+.portfolio-img::after {
+    position: absolute;
+    inset: 0;
+    background: var(--primary);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s;
+}
+.project-card:hover .portfolio-img::after, .project-card:focus-within .portfolio-img::after { opacity: .12; }
+.project-thumbnail { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+.project-category { color: var(--primary); font-weight: 700; font-size: .875rem; }
+.project-status {
+    display: inline-block;
+    margin-block: .125rem;
+    padding: .1rem .55rem;
+    background: var(--secondary);
+    color: var(--dark);
+    border-radius: 10px;
+    font-size: .875rem;
+    font-weight: 600;
+}
+.contact-details dt { color: var(--dark); }
+
+.case-hero { background-image: linear-gradient(90deg, rgba(250, 250, 251, .9), #fafafb 52%), url(../img/bg-header.png); background-repeat: no-repeat; }
+.case-copy { max-width: 76ch; }
+.project-cover { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #f0edf9; }
+.screenshot-link {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    background-color: var(--light);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+.gallery-thumb { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.viewer-image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 67vh;
+    margin-inline: auto;
+    object-fit: contain;
+}
+.workflow { display: flex; flex-wrap: wrap; gap: .5rem 2rem; padding-inline-start: 1.5rem; }
+.workflow li::marker { color: var(--primary); font-weight: 700; }
+.salon-diagram span {
+    display: inline-block;
+    padding: .5rem .75rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: white;
+    color: var(--dark);
+}
+.diagram-arrow { color: var(--primary); line-height: 1.75; }
+
+.back-to-top {
+    position: fixed;
+    display: grid;
+    place-items: center;
+    bottom: clamp(1rem, 3vw, 2.8rem);
+    right: clamp(1rem, 3vw, 2.8rem);
+    width: 48px;
+    height: 48px;
+    z-index: 1021;
+}
+@media (max-width: 575.98px) {
+    .my-6 { margin-block: 4rem; }
+    .py-6 { padding-block: 4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .portfolio-img::after { transition: none; }
+}
